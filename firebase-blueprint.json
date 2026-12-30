@@ -1,0 +1,276 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile for an authenticated guest at Kiattisak Hotel.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "displayName", "email", "phone", "createdAt", "updatedAt"]
+    },
+    "RoomReservation": {
+      "title": "RoomReservation",
+      "description": "A confirmed or cancelled 5-star hotel room reservation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "confirmationCode": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 9,
+          "pattern": "^KT-[A-Z0-9]{6}$"
+        },
+        "roomId": {
+          "type": "string",
+          "enum": [
+            "deluxe-river",
+            "premier-balcony",
+            "grand-suite",
+            "sky-pool-villa"
+          ]
+        },
+        "roomName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "checkIn": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "checkOut": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "nights": {
+          "type": "integer"
+        },
+        "adults": {
+          "type": "integer"
+        },
+        "children": {
+          "type": "integer"
+        },
+        "roomsCount": {
+          "type": "integer"
+        },
+        "ratePlan": {
+          "type": "string",
+          "enum": ["room-only", "breakfast", "half-board"]
+        },
+        "addOns": {
+          "type": "array",
+          "description": "Up to 4 selected enhancement codes."
+        },
+        "nightlyRate": {
+          "type": "number"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "taxesAndService": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "guestName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "guestEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "guestPhone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 30
+        },
+        "specialRequest": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "confirmationCode",
+        "roomId",
+        "roomName",
+        "checkIn",
+        "checkOut",
+        "nights",
+        "adults",
+        "children",
+        "roomsCount",
+        "ratePlan",
+        "addOns",
+        "nightlyRate",
+        "subtotal",
+        "taxesAndService",
+        "totalAmount",
+        "guestName",
+        "guestEmail",
+        "guestPhone",
+        "specialRequest",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExperienceBooking": {
+      "title": "ExperienceBooking",
+      "description": "A fine dining table or wellness spa appointment booking.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "confirmationCode": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 9,
+          "pattern": "^KE-[A-Z0-9]{6}$"
+        },
+        "experienceType": {
+          "type": "string",
+          "enum": ["dining", "spa"]
+        },
+        "venueName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "timeSlot": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "guests": {
+          "type": "integer"
+        },
+        "guestName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "guestPhone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 30
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 400
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "confirmationCode",
+        "experienceType",
+        "venueName",
+        "date",
+        "timeSlot",
+        "guests",
+        "guestName",
+        "guestPhone",
+        "notes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only guest profile documents containing PII."
+    },
+    "/reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/RoomReservation" },
+      "description": "Hotel room bookings owned by the authenticated guest."
+    },
+    "/experienceBookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/ExperienceBooking" },
+      "description": "Dining and spa bookings owned by the authenticated guest."
+    }
+  }
+}

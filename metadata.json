@@ -1,0 +1,6 @@
+{
+  "name": "โรงแรม Kiattisak",
+  "description": "เว็บไซต์จองโรงแรมหรูระดับ 5 ดาว ริมแม่น้ำเจ้าพระยา พร้อมระบบจัดการการจองห้องพัก ห้องอาหาร และสปา",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
